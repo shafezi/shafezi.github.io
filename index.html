@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Shayesteh Hafezi</title>
+  <meta name="description" content="I'm a Ph.D. student at the University of Michigan in Naval Architecture &amp; Marine Engineering and Scientific Computing, working with Alan Papalia in the Robotic Exploration Lab.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==================== Site header (same on every page) ==================== -->
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="site-name" href="#about">Shayesteh Hafezi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="assets/Shayesteh_Hafezi_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ==================== End site header ==================== -->
+
+  <main id="main" class="container">
+
+    <!-- ==================== About ==================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="profile">
+        <div class="profile-text">
+          <h1 id="about-heading" class="profile-name">Shayesteh Hafezi</h1>
+          <p class="profile-role">Ph.D. student, University of Michigan</p>
+
+          <div class="bio">
+            <p>I'm a Ph.D. student at the University of Michigan in Naval Architecture &amp; Marine Engineering and Scientific Computing, working with Alan Papalia in the Robotic Exploration Lab.</p>
+            <p>I work on adaptive sampling: how a team of robots should decide where to measure next. My current work uses learned generative models of the ocean, together with Bayesian experimental design and uncertainty quantification, so that robots can forecast, plan, and update as new measurements come in.</p>
+            <p>Before this, I worked on estimating rare-event probabilities of ship motion with Gaussian-process surrogates and sequential experimental design.</p>
+          </div>
+
+          <ul class="link-list" aria-label="Profiles and contact">
+            <li><a href="mailto:shafezi@umich.edu">Email <span class="link-detail">shafezi@umich.edu</span></a></li>
+            <li><a href="https://scholar.google.com/citations?user=D4xq9IMAAAAJ">Google Scholar</a></li>
+            <li><a href="https://github.com/shafezi">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/shayesteh-hafezi-ba974b17b">LinkedIn</a></li>
+            <li><a href="assets/Shayesteh_Hafezi_CV.pdf">CV</a></li>
+          </ul>
+
+          <div class="background">
+            <h2 class="subheading">Education</h2>
+            <ul class="background-list">
+              <li><span class="background-what">Ph.D., Naval Architecture &amp; Marine Engineering and Scientific Computing.</span> <span class="background-where">University of Michigan, 2023 to present</span></li>
+              <li><span class="background-what">M.S., Electrical &amp; Computer Engineering.</span> <span class="background-where">University of Michigan, 2026</span></li>
+              <li><span class="background-what">M.S., Naval Architecture &amp; Marine Engineering.</span> <span class="background-where">University of Michigan, 2026</span></li>
+              <li><span class="background-what">B.Sc., Marine Engineering.</span> <span class="background-where">Sharif University of Technology, 2022</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <img class="portrait" src="assets/headshot.jpg" alt="Portrait of Shayesteh Hafezi" width="600" height="600" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- ==================== News ==================== -->
+    <section id="news" class="section" aria-labelledby="news-heading">
+      <h2 id="news-heading" class="section-heading">News</h2>
+      <ul class="news-list">
+        <li class="news-item">
+          <time class="news-date" datetime="2026-12">Dec 2026</time>
+          <p>Completed my second master's degree at Michigan, an M.S. in Naval Architecture &amp; Marine Engineering, following an M.S. in Electrical &amp; Computer Engineering earlier in 2026.</p>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2026-11">Nov 2026</time>
+          <p>New preprint: "<a href="https://arxiv.org/abs/2611.05776">Closed-Loop Adaptive Sampling on a Generative Ocean Model</a>" is on arXiv and under review at ICRA 2027.</p>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2026-09">Sep 2026</time>
+          <p>My work on closed-loop adaptive sampling was accepted to the IROS 2026 Workshop and Competition on Intelligent Information Gathering for Single and Multi-Robot Systems, and I presented it as a poster in Pittsburgh.</p>
+        </li>
+        <li class="news-item">
+          <time class="news-date" datetime="2026-01">Jan 2026</time>
+          <p>"<a href="https://doi.org/10.1016/j.apor.2025.104898">Efficient Estimation of Temporal Exceeding Probability for Ship Responses in Broadband Wave Fields</a>" was published in Applied Ocean Research.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== Research ==================== -->
+    <section id="research" class="section" aria-labelledby="research-heading">
+      <h2 id="research-heading" class="section-heading">Research</h2>
+      <div class="entry-list">
+
+        <article class="entry">
+          <div class="entry-media">
+            <img src="assets/ocean-thumb.png" alt="Figure for Closed-Loop Adaptive Sampling on a Generative Ocean Model" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">Closed-Loop Adaptive Sampling on a Generative Ocean Model</h3>
+            <p class="entry-authors"><strong class="author-self">Shayesteh Hafezi</strong>, Alan Papalia</p>
+            <p class="entry-venue">Under review at ICRA 2027. arXiv preprint, 2026.</p>
+            <p class="entry-summary">A team of sampling robots runs from a single learned generative ocean model, which forecasts, estimates uncertainty, plans where to measure, and assimilates the new measurements. Across 120 test scenarios, uncertainty-aware placement generally beats static, random, and coverage baselines.</p>
+            <ul class="button-row" aria-label="Paper links">
+              <li><a class="button" href="https://arxiv.org/pdf/2611.05776">Paper</a></li>
+              <li><a class="button" href="https://arxiv.org/abs/2611.05776">arXiv</a></li>
+              <li><a class="button" href="https://github.com/UMich-RobotExploration/closed-loop-sampling">Code</a></li>
+              <li><a class="button" href="https://huggingface.co/datasets/shafezi/closed-loop-sampling-artifacts">Dataset</a></li>
+              <li><a class="button" href="https://huggingface.co/shafezi/closed-loop-sampling">Weights</a></li>
+              <li><a class="button" href="assets/ocean-poster.pdf">Poster</a></li>
+              <li><a class="button" href="assets/ocean-slides.pdf">Slides</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-media">
+            <img src="assets/ship-thumb.png" alt="Figure for Efficient Estimation of Temporal Exceeding Probability for Ship Responses in Broadband Wave Fields" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <div class="entry-body">
+            <h3 class="entry-title">Efficient Estimation of Temporal Exceeding Probability for Ship Responses in Broadband Wave Fields</h3>
+            <p class="entry-authors"><strong class="author-self">Shayesteh Hafezi</strong>, Xianliang Gong, Yulin Pan</p>
+            <p class="entry-venue">Applied Ocean Research 166, 104898 (2026).</p>
+            <p class="entry-summary">A Gaussian-process surrogate with sequential Bayesian experimental design estimates how often a ship's response exceeds a threshold in broadband seas while keeping the number of simulations small. A new wave-group parameterization extends the approach to general broadband wave fields.</p>
+            <ul class="button-row" aria-label="Paper links">
+              <li><a class="button" href="https://doi.org/10.1016/j.apor.2025.104898">Paper</a></li>
+              <li><a class="button" href="https://arxiv.org/abs/2508.20271">arXiv</a></li>
+              <li><a class="button" href="https://meetings.aps.org/Meeting/DFD24/Session/R12.8">Talk</a></li>
+              <li><a class="button" href="assets/ship-poster.pdf">Poster</a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Site footer (same on every page) ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Shayesteh Hafezi. Last updated December 2026.</p>
+    </div>
+  </footer>
+  <!-- ==================== End site footer ==================== -->
+</body>
+</html>

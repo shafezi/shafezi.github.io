@@ -1,0 +1,528 @@
+/* ==========================================================================
+   Settings
+   ========================================================================== */
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #2b2724;
+  --muted: #6b645c;
+  --line: #e5e0d8;
+  --accent: #9b4a2f;
+  --accent-strong: #763520;
+  --accent-soft: #f6ebe4;
+  --accent-border: #d9b8a8;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, Cambria, "Times New Roman", serif;
+
+  --container: 1100px;
+  --gutter: 1.25rem;
+  --tap: 2.5rem;          /* 40px minimum tap target */
+  --radius: 8px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Site header
+   ========================================================================== */
+
+.site-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  padding-block: 0.5rem;
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--text);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -0.65rem;   /* lines the first and last labels up with the content edge */
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.section {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 0.5rem;
+}
+
+.section:first-child {
+  border-top: 0;
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.subheading {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Profile (name, bio, portrait)
+   ========================================================================== */
+
+.profile {
+  display: grid;
+  grid-template-areas:
+    "portrait"
+    "text";
+  row-gap: 1.25rem;
+}
+
+.profile-text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.portrait {
+  grid-area: portrait;
+  width: 8.5rem;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--line);
+}
+
+.profile-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.profile-role {
+  margin: 0.35rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 1.075rem;
+}
+
+.bio {
+  max-width: 44rem;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Row of profile and contact links */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.4rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+}
+
+.link-detail {
+  font-weight: 400;
+}
+
+/* Compact background list (education) */
+.background {
+  margin-top: 1.75rem;
+}
+
+.background-list {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  list-style: none;
+  border-left: 2px solid var(--line);
+}
+
+.background-list li + li {
+  margin-top: 0.55rem;
+}
+
+.background-what {
+  display: block;
+}
+
+.background-where {
+  display: block;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   News list
+   ========================================================================== */
+
+.news-list {
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  display: grid;
+  row-gap: 0.1rem;
+  padding-block: 0.55rem;
+}
+
+.news-item p {
+  margin: 0;
+}
+
+.news-date {
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Research entries
+   ========================================================================== */
+
+.entry-list {
+  display: grid;
+  row-gap: 2.75rem;
+}
+
+.entry {
+  display: grid;
+  row-gap: 1rem;
+}
+
+/* Fixed 4:3 frame: any figure dropped in under the same file name is shown
+   whole (letterboxed on white), never cropped or stretched. */
+.entry-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.entry-body {
+  min-width: 0;
+}
+
+.entry-title {
+  margin-bottom: 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.entry-authors {
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+}
+
+.author-self {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.entry-venue {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.entry-summary {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+}
+
+/* Row of link buttons */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: 4.25rem;
+  padding: 0.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 1.75rem 2.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Wider screens
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  .news-item {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .news-date {
+    padding-top: 0.05em;
+  }
+}
+
+/* Tablet and up: sticky header, two-sided About and entries */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251, 250, 247, 0.96);
+  }
+
+  .section {
+    padding-block: 3.25rem;
+    scroll-margin-top: 4.25rem;
+  }
+
+  .profile {
+    grid-template-areas: "text portrait";
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .portrait {
+    width: 11rem;
+  }
+
+  .entry {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+}
+
+/* Computer */
+@media (min-width: 900px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .section {
+    padding-block: 3.75rem;
+  }
+
+  .profile {
+    column-gap: 3.5rem;
+  }
+
+  .portrait {
+    width: 15rem;
+  }
+
+  .entry {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    column-gap: 2.25rem;
+  }
+
+  .button {
+    min-height: 2.25rem;
+  }
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
